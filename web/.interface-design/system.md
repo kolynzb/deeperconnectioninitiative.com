@@ -24,12 +24,26 @@ Only these names exist. Never Tailwind's `slate`/`gray`/`stone`/`zinc`, never he
 | `dci-burgundy` (= `accent`) | `#6F231E` | One spotlight per view: a highlight word, a badge, an alert |
 | `dci-ink` (= `foreground`) | `#171817` | Headings and primary text |
 | `muted-foreground` | `#57534E` | Body and secondary text |
-| `dci-clay`, `dci-blush`, `dci-mist`, `dci-oat` | | Toolkit product media tints only |
+| `dci-blush` | `#EBC4B3` | The one highlight surface in a section: a featured card, the form header, the recommended tier |
+| `dci-mist` | `#D8DCBC` | Sage panel holding grouped content (FAQs, lists), with paper cards on top; pebble fills |
+| `dci-oat` | `#E4D9C0` | Quiet alternate panel or card cover |
+| `dci-clay` | `#D49C70` | Accent on dark only: the italic heading phrase, small marks |
 
 Text colour on light: headings `text-foreground`, body `text-muted-foreground`.
 On dark (`bg-dci-teal-deep`, `bg-dci-ink`): `text-dci-cream`, secondary `text-dci-cream/75`
 (never lower; it fails contrast). Borders: `border-border` or `border-dci-teal/15`–`/25`.
 Tints use opacity suffixes: `bg-dci-teal/5`, `bg-dci-burgundy/10`.
+
+### Colour rhythm (modelled on wisprflow.ai)
+
+Sand, cream and paper are nearly the same colour, so a page built only from them reads as one
+cream. Every page needs colour regions of a different *hue*, not just lighter or darker cream:
+- At least one dark region besides the footer: a `rounded-4xl bg-dci-teal-deep` panel inside the
+  section frame, with cream text straight on it (not on a card).
+- Grouped content (FAQs, long lists) sits on a `rounded-4xl bg-dci-mist` panel with paper cards.
+- At most one blush surface per section, on the thing that matters most there. Small text on
+  blush is ink or teal-deep: teal falls to 4.3:1.
+- Contact (`src/routes/contact/+page.svelte`) is the reference page.
 
 ## Type
 
