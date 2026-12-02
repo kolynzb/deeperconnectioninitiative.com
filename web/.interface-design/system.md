@@ -115,12 +115,35 @@ menus and drawers. Cards, photos and panels never get a drop shadow; multi-item 
     wrapping both the uppercase eyebrow label and the input inside one `rounded-2xl` container.
   - `contour`: standalone `h-12 rounded-2xl border border-dci-teal/15 bg-dci-paper px-4`.
   - `editorial`: bottom-rule field with a sliding `dci-teal` focus bar (`.dci-field-editorial`).
+- **Select (`$lib/components/ui/select`):** Cojeev's list on bits-ui. Put it inside
+  `<Field appearance="inset">` and pass `items`, `name` and `bind:value`. It submits through
+  a hidden input. Never use a native `<select>`.
+  - The whole well opens it, not just the text row.
+  - Give items a `group` to show headings. Keep each group to four or fewer, and put a
+    "Something else" option last when the list can't cover every case.
+  - Don't preselect an option the visitor didn't choose. Show the placeholder and pass
+    `required`: bits-ui's hidden input joins browser validation, and the browser's message
+    points at the field. Still validate on the server, and pass `invalid` alongside Field's
+    `error`.
+- **Accordion (`$lib/components/ui/accordion`):** every FAQ or expandable list. Gapped paper
+  cards with Cojeev's plus-to-minus pebble. Closed answers stay findable with find-in-page.
+  Never hand-roll `<details>`.
+- **Dialog (`$lib/components/ui/dialog`):** every modal. `default` is a paper card and
+  `media` is a film or photo on the teal scrim. Focus trap, Escape and scroll lock come from
+  bits-ui, so never hand-roll `role="dialog"`.
+- **Carousel (`$lib/components/ui/carousel`):** native scroll-snap, one slide per view, with
+  prev/next and dots. The active dot is teal-deep, not burgundy, because a page shows several
+  at once. `product-gallery.svelte` is the reference use.
+  - The dots are not Tab stops; the keyboard path is the scroller, then prev and next.
+  - Any clip that plays by itself gets a visible pause button (WCAG 2.2.2).
+  - Photos don't zoom on hover.
 - **Motion (`$lib/actions/flow`):** Cojeev's own engine (`$lib/cojeev-motion`, MIT), not a copy of its look.
   - `Button` already carries `use:morph` (organic surface) and `use:flowPress` (release pulse). Outline draws as a stroke; ghost and link stay flat.
   - `use:flowGroup` on a nav, tab strip or segmented control glides one pill to the item marked `aria-current="page"`, `aria-selected`, or `aria-pressed`, with a hover preview. Pass `{ itemSelector: 'a' }` for link lists.
   - Recolour a group with `--glide-bg`, `--glide-fg` and `--glide-hover-bg` on its element, never with classes on the pill.
   - `<Card lift>` adds Cojeev's pointer depth (tilt, lift, light); `use:fieldGlide` on a form with inset fields slides one paper well to the focused field.
   - `Sheet` enters with Cojeev's presence slide (`createFlowPresence`); don't add `animate-in` classes back.
+  - Dialog and Select play Cojeev's exit too, through `followPresence(el, mode)` in `$lib/actions/flow`. Use it for any new bits-ui overlay.
 - **Toolkit product card:**
   - Media and copy sit side by side, alternating sides per row; photos fill their frame.
   - Use `md:min-h-*`, never a fixed height; content must be able to grow.
@@ -152,7 +175,12 @@ need an exception (floating UI, the logo), add the file to its `allowed` list.
 
 ## Motion
 
-- House easing is `cubic-bezier(0.16, 1, 0.3, 1)`; spring easing is `cubic-bezier(0.22, 1, 0.36, 1)`.
+- House easing is `cubic-bezier(0.16, 1, 0.3, 1)` (`var(--ease-house)`); spring easing is
+  `cubic-bezier(0.22, 1, 0.36, 1)` (`var(--ease-spring)`). Use the variables in components.
+- Exits that leave the screen may use the ease-in `cubic-bezier(0.4, 0, 1, 1)`, kept short
+  (180ms or less).
+- The vendored engine in `$lib/cojeev-motion` keeps its own internal curves. Don't copy them
+  into components.
 - Use `use:reveal` from `$lib/actions/reveal` for scroll entrances, and `use:flowGroup` from
   `$lib/actions/flow` for travelling selection pills.
 - `dci-soft-hover` only darkens a border on hover; nothing lifts or floats.

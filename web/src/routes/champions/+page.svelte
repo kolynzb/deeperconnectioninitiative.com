@@ -2,6 +2,7 @@
 	import { ArrowUpRightIcon as ArrowUpRight } from 'phosphor-svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { reveal } from '$lib/actions/reveal';
+	import * as Accordion from '$lib/components/ui/accordion';
 	import { PageHero, Section, SectionHeading, CtaBand } from '$lib/components/sections';
 
 	const does = [
@@ -106,30 +107,32 @@
 		<!-- The modules, numbered, each opening to say what it covers. -->
 		<div use:reveal={{ delay: 120, y: 18 }} class="lg:col-span-7">
 			<p class="type-eyebrow text-dci-teal">What the certification covers</p>
-			<ol class="mt-3 divide-y divide-dci-teal/15 border-y border-dci-teal/15">
-				{#each modules as module, index (module.title)}
-					<li>
-						<details class="group" open={index === 0}>
-							<summary
-								class="grid cursor-pointer list-none grid-cols-[3.5rem_1fr_auto] items-baseline gap-4 py-6 [&::-webkit-details-marker]:hidden"
-							>
-								<span class="font-serif text-3xl leading-none text-dci-teal/60">
-									0{index + 1}
-								</span>
-								<span class="type-subtitle text-foreground">{module.title}</span>
-								<span
-									aria-hidden="true"
-									class="grid size-8 place-items-center self-center rounded-full border border-dci-teal/20 text-dci-teal transition-transform group-open:rotate-45"
-									>+</span
+			<Accordion.Root type="multiple" value={[modules[0].title]} class="mt-3">
+				<ol class="grid gap-3">
+					{#each modules as module, index (module.title)}
+						<li>
+							<Accordion.Item value={module.title}>
+								<Accordion.Trigger
+									class="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2 py-6 sm:grid-cols-[3.5rem_1fr_auto] sm:gap-y-4"
 								>
-							</summary>
-							<p class="-mt-2 pb-6 pl-[4.5rem] text-base leading-relaxed text-muted-foreground">
-								{module.body}
-							</p>
-						</details>
-					</li>
-				{/each}
-			</ol>
+									<!-- Phones: the numeral takes its own row so the title keeps the width. -->
+									<span
+										class="font-serif text-2xl leading-none text-dci-teal/60 max-sm:col-span-2 sm:text-3xl"
+									>
+										0{index + 1}
+									</span>
+									<span class="type-subtitle text-foreground">{module.title}</span>
+								</Accordion.Trigger>
+								<Accordion.Content class="sm:pl-[5.75rem]">
+									<p class="-mt-2 pb-1 text-base leading-relaxed text-muted-foreground">
+										{module.body}
+									</p>
+								</Accordion.Content>
+							</Accordion.Item>
+						</li>
+					{/each}
+				</ol>
+			</Accordion.Root>
 		</div>
 	</div>
 </Section>

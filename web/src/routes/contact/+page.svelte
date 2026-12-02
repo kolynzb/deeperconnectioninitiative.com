@@ -3,6 +3,8 @@
 	import { enhance } from '$app/forms';
 	import { Button } from '@/lib/components/ui/button';
 	import { Field } from '$lib/components/ui/field';
+	import { Select } from '$lib/components/ui/select';
+	import * as Accordion from '$lib/components/ui/accordion';
 	import { PageHero, Section, SectionHeading } from '@/lib/components/sections';
 	import { CLINIC_END, CLINIC_PRICE_UGX, CLINIC_START, CLINIC_VENUE } from '$lib/clinics';
 	import { toolkitProducts } from '$lib/toolkit-products';
@@ -13,21 +15,30 @@
 	let submitting = $state(false);
 	import { page } from '$app/state';
 
-	const supportPaths = [
-		'Toolkit purchase or sponsorship',
-		'Performance Blueprint application',
-		'Community clinic or event',
-		'Community Champion application',
-		'Partner training',
-		'Provider network',
-		'Volunteer inquiry'
-	];
+	// Values are what ?topic= links and the enquiry email use, so keep them stable;
+	// labels can change. Two groups of four keep the list scannable.
+	const topicItems = [
+		{ value: 'Support or referral', group: 'For you or someone close' },
+		{ value: 'Toolkit purchase or sponsorship', group: 'For you or someone close' },
+		{ value: 'Community clinic or event', group: 'For you or someone close' },
+		{
+			value: 'Performance Blueprint application',
+			label: 'Performance Blueprint coaching',
+			group: 'For you or someone close'
+		},
+		{ value: 'Community Champion application', group: 'Join or partner with DCI' },
+		{ value: 'Volunteer inquiry', group: 'Join or partner with DCI' },
+		{ value: 'Partner training', group: 'Join or partner with DCI' },
+		{ value: 'Provider network', group: 'Join or partner with DCI' },
+		{ value: 'Something else' }
+	].map((item) => ({ ...item, label: item.label ?? item.value }));
 
 	// CTAs across the site link here with ?topic= and ?about= so the form
-	// arrives already knowing what the visitor wants.
+	// arrives already knowing what the visitor wants. Without one, nothing is
+	// preselected: the visitor chooses.
 	const topicParam = $derived(page.url.searchParams.get('topic') ?? '');
 	const aboutParam = $derived(page.url.searchParams.get('about') ?? '');
-	const pick = (t: string | null) => (t && supportPaths.includes(t) ? t : supportPaths[0]);
+	const pick = (t: string | null) => (topicItems.some((item) => item.value === t) ? t! : '');
 	let topic = $state(pick(page.url.searchParams.get('topic')));
 	// An effect, not a one-off read, so same-page ?topic= links also switch it.
 	$effect(() => {
@@ -327,17 +338,21 @@
 							placeholder="+256..."
 						/>
 
-						<Field appearance="inset" id="topic" label="What is this about?">
-							<select
+						<Field
+							appearance="inset"
+							id="topic"
+							label="What is this about?"
+							error={form?.errors?.topic}
+						>
+							<Select
 								id="topic"
 								name="topic"
 								bind:value={topic}
-								class="mt-1 h-7 w-full bg-transparent text-base text-foreground outline-none"
-							>
-								{#each supportPaths as path}
-									<option>{path}</option>
-								{/each}
-							</select>
+								items={topicItems}
+								placeholder="Choose a topic"
+								required
+								invalid={!!form?.errors?.topic}
+							/>
 						</Field>
 					</div>
 
@@ -405,25 +420,18 @@
 			{#each faqTopics as t (t.id)}
 				<div id={`faq-${t.id}`} class="scroll-mt-28">
 					<h3 class="type-title text-foreground">{t.title}</h3>
-					<div class="mt-6 divide-y divide-dci-teal/15 border-y border-dci-teal/15">
+					<Accordion.Root type="multiple" class="mt-6">
 						{#each t.faqs as faq (faq.q)}
-							<details class="group py-5">
-								<summary
-									class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-foreground [&::-webkit-details-marker]:hidden"
-								>
-									{faq.q}
-									<span
-										aria-hidden="true"
-										class="grid size-8 shrink-0 place-items-center rounded-full border border-dci-teal/20 text-dci-teal transition-transform group-open:rotate-45"
-										>+</span
-									>
-								</summary>
-								<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-									{faq.a}
-								</p>
-							</details>
+							<Accordion.Item value={faq.q}>
+								<Accordion.Trigger level={4}>{faq.q}</Accordion.Trigger>
+								<Accordion.Content>
+									<p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+										{faq.a}
+									</p>
+								</Accordion.Content>
+							</Accordion.Item>
 						{/each}
-					</div>
+					</Accordion.Root>
 				</div>
 			{/each}
 		</div>

@@ -31,6 +31,7 @@ export const actions: Actions = {
 		const errors: Record<string, string> = {};
 		if (!name) errors.name = 'Please add your name.';
 		if (!EMAIL_RE.test(email)) errors.email = 'Please add a valid email address.';
+		if (!topic) errors.topic = 'Please choose what this is about, or pick “Something else”.';
 		if (message.length < 10) errors.message = 'Please add a bit more detail (10+ characters).';
 
 		if (Object.keys(errors).length > 0) {

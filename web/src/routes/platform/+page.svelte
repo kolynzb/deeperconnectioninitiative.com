@@ -5,6 +5,7 @@
 	import { CardWatermark } from '$lib/components/ui/card';
 	import { reveal } from '$lib/actions/reveal';
 	import { flowGroup } from '$lib/actions/flow';
+	import * as Accordion from '$lib/components/ui/accordion';
 	import { CtaBand, PageHero, Section, SectionHeading } from '$lib/components/sections';
 
 	// One tab per pillar; `points` are the facts that pillar rests on.
@@ -195,25 +196,17 @@
 <Section>
 	<div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
 		<SectionHeading eyebrow="Questions" title="Data, privacy, and when it switches on." />
-		<div
-			use:reveal={{ delay: 100, y: 18 }}
-			class="divide-y divide-dci-teal/15 border-y border-dci-teal/15"
-		>
-			{#each faqs as faq (faq.q)}
-				<details class="group py-5">
-					<summary
-						class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-foreground [&::-webkit-details-marker]:hidden"
-					>
-						{faq.q}
-						<span
-							aria-hidden="true"
-							class="grid size-8 shrink-0 place-items-center rounded-full border border-dci-teal/20 text-dci-teal transition-transform group-open:rotate-45"
-							>+</span
-						>
-					</summary>
-					<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{faq.a}</p>
-				</details>
-			{/each}
+		<div use:reveal={{ delay: 100, y: 18 }}>
+			<Accordion.Root type="multiple">
+				{#each faqs as faq (faq.q)}
+					<Accordion.Item value={faq.q}>
+						<Accordion.Trigger>{faq.q}</Accordion.Trigger>
+						<Accordion.Content>
+							<p class="max-w-2xl text-base leading-relaxed text-muted-foreground">{faq.a}</p>
+						</Accordion.Content>
+					</Accordion.Item>
+				{/each}
+			</Accordion.Root>
 		</div>
 	</div>
 </Section>
