@@ -39,7 +39,7 @@
 			for={id}
 			class={cn(
 				// v-igroup: inside a `use:fieldGlide` form, Cojeev's fill glides to the focused well.
-				'v-igroup group flex flex-col rounded-2xl border border-dci-teal/15 bg-dci-cream/85 px-4 py-3 transition focus-within:border-dci-teal/50 focus-within:bg-transparent',
+				'v-igroup group relative flex flex-col rounded-2xl border border-dci-teal/15 bg-dci-cream/85 px-4 py-3 transition focus-within:border-dci-teal/50 focus-within:bg-transparent',
 				error && 'border-dci-burgundy/45 focus-within:border-dci-burgundy'
 			)}
 		>

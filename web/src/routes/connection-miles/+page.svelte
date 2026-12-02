@@ -195,31 +195,35 @@
 </Section>
 
 <Section>
-	<SectionHeading
-		eyebrow="The rubric"
-		title="How Connection Miles are counted."
-		description="Using a toolkit and sponsoring a toolkit are intentionally separate actions. Participants earn miles by engaging with the tools; sponsors earn miles by funding full kits into the field."
-		split
-	/>
+	<div
+		class="rounded-4xl bg-dci-mist px-5 py-10 max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:p-14"
+	>
+		<SectionHeading
+			eyebrow="The rubric"
+			title="How Connection Miles are counted."
+			description="Using a toolkit and sponsoring a toolkit are intentionally separate actions. Participants earn miles by engaging with the tools; sponsors earn miles by funding full kits into the field."
+			split
+		/>
 
-	<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-		{#each rubric as item, index}
-			<article
-				use:reveal={{ delay: index * 70, y: 18 }}
-				class="flex h-full flex-col rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 sm:p-8"
-			>
-				<h3 class="type-subtitle text-foreground">{item.name}</h3>
-				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-				<dl class="mt-auto divide-y divide-dci-teal/15 pt-6">
-					{#each item.items as score}
-						<div class="flex items-baseline justify-between gap-3 py-3">
-							<dt class="text-sm text-foreground">{score.action}</dt>
-							<dd class="shrink-0 font-serif text-lg text-dci-teal-deep">{score.miles}</dd>
-						</div>
-					{/each}
-				</dl>
-			</article>
-		{/each}
+		<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+			{#each rubric as item, index}
+				<article
+					use:reveal={{ delay: index * 70, y: 18 }}
+					class="flex h-full flex-col rounded-2xl border border-dci-teal/12 bg-dci-paper p-6 sm:p-8"
+				>
+					<h3 class="type-subtitle text-foreground">{item.name}</h3>
+					<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+					<dl class="mt-auto divide-y divide-dci-teal/15 pt-6">
+						{#each item.items as score}
+							<div class="flex items-baseline justify-between gap-3 py-3">
+								<dt class="text-sm text-foreground">{score.action}</dt>
+								<dd class="shrink-0 font-serif text-lg text-dci-teal-deep">{score.miles}</dd>
+							</div>
+						{/each}
+					</dl>
+				</article>
+			{/each}
+		</div>
 	</div>
 </Section>
 
@@ -296,19 +300,19 @@
 </Section>
 
 <!-- The tools live on the Toolkit page; this page only points there. -->
-<Section tone="cream">
+<Section>
 	<div
 		use:reveal={{ delay: 0, y: 22 }}
-		class="grid gap-8 rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center"
+		class="grid gap-8 rounded-4xl bg-dci-teal-deep p-6 text-dci-cream max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:p-14"
 	>
 		<div>
-			<h2 class="type-title text-foreground">The miles start with the kit.</h2>
-			<p class="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+			<h2 class="type-title text-dci-cream">The miles start with the kit.</h2>
+			<p class="mt-3 max-w-xl text-base leading-relaxed text-dci-cream/75">
 				Cards open conversation, journals shape reflection, and mood trackers help people notice
 				patterns. Together they create the activity behind the Connection Miles.
 			</p>
 		</div>
-		<Button href="/toolkit#toolkit-products" class="shrink-0">
+		<Button href="/toolkit#toolkit-products" variant="inverse" class="shrink-0">
 			See the toolkit
 			<ArrowUpRight class="size-4" weight="regular" />
 		</Button>

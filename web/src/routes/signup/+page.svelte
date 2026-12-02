@@ -2,6 +2,7 @@
 	import { fieldGlide } from '$lib/actions/flow';
 	import { Button } from '$lib/components/ui/button';
 	import { Field } from '$lib/components/ui/field';
+	import { Select } from '$lib/components/ui/select';
 	import { Section } from '$lib/components/sections';
 	import { reveal } from '$lib/actions/reveal';
 	import { ArrowUpRightIcon as ArrowUpRight } from 'phosphor-svelte';
@@ -9,6 +10,14 @@
 	// Accounts are not open yet - prevent the form from submitting (a plain
 	// <form> with no method would GET, exposing entered fields in the URL).
 	let notice = $state(false);
+
+	const pathways = [
+		'Community Champion',
+		'Volunteer',
+		'Venue Partner',
+		'Provider Network',
+		'Sponsor'
+	].map((path) => ({ value: path, label: path }));
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		notice = true;
@@ -81,17 +90,7 @@
 						placeholder="Create a password"
 					/>
 					<Field appearance="inset" id="pathway" label="Pathway">
-						<select
-							id="pathway"
-							name="pathway"
-							class="mt-1 h-7 w-full bg-transparent text-base text-foreground outline-none"
-						>
-							<option>Community Champion</option>
-							<option>Volunteer</option>
-							<option>Venue Partner</option>
-							<option>Provider Network</option>
-							<option>Sponsor</option>
-						</select>
+						<Select id="pathway" name="pathway" value={pathways[0].value} items={pathways} />
 					</Field>
 				</div>
 

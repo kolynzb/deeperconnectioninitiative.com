@@ -24,12 +24,36 @@ Only these names exist. Never Tailwind's `slate`/`gray`/`stone`/`zinc`, never he
 | `dci-burgundy` (= `accent`) | `#6F231E` | One spotlight per view: a highlight word, a badge, an alert |
 | `dci-ink` (= `foreground`) | `#171817` | Headings and primary text |
 | `muted-foreground` | `#57534E` | Body and secondary text |
-| `dci-clay`, `dci-blush`, `dci-mist`, `dci-oat` | | Toolkit product media tints only |
+| `dci-blush` | `#EBC4B3` | The one highlight surface in a section: a featured card, the form header, the recommended tier |
+| `dci-mist` | `#D8DCBC` | Sage panel holding grouped content (FAQs, lists), with paper cards on top; pebble fills |
+| `dci-oat` | `#E4D9C0` | Quiet alternate panel or card cover |
+| `dci-clay` | `#D49C70` | Accent on dark only: the italic heading phrase, small marks |
 
 Text colour on light: headings `text-foreground`, body `text-muted-foreground`.
 On dark (`bg-dci-teal-deep`, `bg-dci-ink`): `text-dci-cream`, secondary `text-dci-cream/75`
 (never lower; it fails contrast). Borders: `border-border` or `border-dci-teal/15`–`/25`.
 Tints use opacity suffixes: `bg-dci-teal/5`, `bg-dci-burgundy/10`.
+
+### Colour rhythm (modelled on wisprflow.ai)
+
+Sand, cream and paper are nearly the same colour, so a page built only from them reads as one
+cream. Every page needs colour regions of a different *hue*, not just lighter or darker cream:
+- At least one dark region besides the footer: a `rounded-4xl bg-dci-teal-deep` panel inside the
+  section frame, with cream text straight on it (not on a card).
+- Grouped content (FAQs, long lists) sits on a `rounded-4xl bg-dci-mist` panel with paper cards.
+- At most one blush surface per section, on the thing that matters most there. Small text on
+  blush is ink or teal-deep: teal falls to 4.3:1.
+- On phones, these panels run edge to edge (`max-sm:-mx-4 max-sm:rounded-none max-sm:px-4`).
+- Choose the region from the page's content; don't stamp the same layout everywhere:
+  - Contact: the form section.
+  - Platform: the "How it works" explainer, plus the FAQ on mist.
+  - About: the co-founder story beside the photo.
+  - Volunteering: the roles.
+  - Connection Miles: the closing call to action, plus the rubric on mist.
+  - Events: the photo gallery on `bg-dci-ink`, plus upcoming sessions on mist.
+  - Partners: the three layers on mist, beside its burgundy panel.
+- Ink (`bg-dci-ink`) is the second dark surface. Use it where teal would sit next to teal, or
+  behind photography.
 
 ## Type
 
@@ -115,12 +139,35 @@ menus and drawers. Cards, photos and panels never get a drop shadow; multi-item 
     wrapping both the uppercase eyebrow label and the input inside one `rounded-2xl` container.
   - `contour`: standalone `h-12 rounded-2xl border border-dci-teal/15 bg-dci-paper px-4`.
   - `editorial`: bottom-rule field with a sliding `dci-teal` focus bar (`.dci-field-editorial`).
+- **Select (`$lib/components/ui/select`):** Cojeev's list on bits-ui. Put it inside
+  `<Field appearance="inset">` and pass `items`, `name` and `bind:value`. It submits through
+  a hidden input. Never use a native `<select>`.
+  - The whole well opens it, not just the text row.
+  - Give items a `group` to show headings. Keep each group to four or fewer, and put a
+    "Something else" option last when the list can't cover every case.
+  - Don't preselect an option the visitor didn't choose. Show the placeholder and pass
+    `required`: bits-ui's hidden input joins browser validation, and the browser's message
+    points at the field. Still validate on the server, and pass `invalid` alongside Field's
+    `error`.
+- **Accordion (`$lib/components/ui/accordion`):** every FAQ or expandable list. Gapped paper
+  cards with Cojeev's plus-to-minus pebble. Closed answers stay findable with find-in-page.
+  Never hand-roll `<details>`.
+- **Dialog (`$lib/components/ui/dialog`):** every modal. `default` is a paper card and
+  `media` is a film or photo on the teal scrim. Focus trap, Escape and scroll lock come from
+  bits-ui, so never hand-roll `role="dialog"`.
+- **Carousel (`$lib/components/ui/carousel`):** native scroll-snap, one slide per view, with
+  prev/next and dots. The active dot is teal-deep, not burgundy, because a page shows several
+  at once. `product-gallery.svelte` is the reference use.
+  - The dots are not Tab stops; the keyboard path is the scroller, then prev and next.
+  - Any clip that plays by itself gets a visible pause button (WCAG 2.2.2).
+  - Photos don't zoom on hover.
 - **Motion (`$lib/actions/flow`):** Cojeev's own engine (`$lib/cojeev-motion`, MIT), not a copy of its look.
   - `Button` already carries `use:morph` (organic surface) and `use:flowPress` (release pulse). Outline draws as a stroke; ghost and link stay flat.
   - `use:flowGroup` on a nav, tab strip or segmented control glides one pill to the item marked `aria-current="page"`, `aria-selected`, or `aria-pressed`, with a hover preview. Pass `{ itemSelector: 'a' }` for link lists.
   - Recolour a group with `--glide-bg`, `--glide-fg` and `--glide-hover-bg` on its element, never with classes on the pill.
   - `<Card lift>` adds Cojeev's pointer depth (tilt, lift, light); `use:fieldGlide` on a form with inset fields slides one paper well to the focused field.
   - `Sheet` enters with Cojeev's presence slide (`createFlowPresence`); don't add `animate-in` classes back.
+  - Dialog and Select play Cojeev's exit too, through `followPresence(el, mode)` in `$lib/actions/flow`. Use it for any new bits-ui overlay.
 - **Toolkit product card:**
   - Media and copy sit side by side, alternating sides per row; photos fill their frame.
   - Use `md:min-h-*`, never a fixed height; content must be able to grow.
@@ -152,7 +199,12 @@ need an exception (floating UI, the logo), add the file to its `allowed` list.
 
 ## Motion
 
-- House easing is `cubic-bezier(0.16, 1, 0.3, 1)`; spring easing is `cubic-bezier(0.22, 1, 0.36, 1)`.
+- House easing is `cubic-bezier(0.16, 1, 0.3, 1)` (`var(--ease-house)`); spring easing is
+  `cubic-bezier(0.22, 1, 0.36, 1)` (`var(--ease-spring)`). Use the variables in components.
+- Exits that leave the screen may use the ease-in `cubic-bezier(0.4, 0, 1, 1)`, kept short
+  (180ms or less).
+- The vendored engine in `$lib/cojeev-motion` keeps its own internal curves. Don't copy them
+  into components.
 - Use `use:reveal` from `$lib/actions/reveal` for scroll entrances, and `use:flowGroup` from
   `$lib/actions/flow` for travelling selection pills.
 - `dci-soft-hover` only darkens a border on hover; nothing lifts or floats.

@@ -1,4 +1,9 @@
-import { attachFlowGroup, type FlowGroupOptions } from '$lib/cojeev-motion/flow';
+import {
+	attachFlowGroup,
+	createFlowPresence,
+	isFlowQuiet,
+	type FlowGroupOptions
+} from '$lib/cojeev-motion/flow';
 import { attachDepth } from '$lib/cojeev-motion/depth';
 import { attachFlowPress } from '$lib/cojeev-motion/flow-press';
 import { attachMorph } from '$lib/cojeev-motion/morph';
@@ -73,5 +78,22 @@ export function fieldGlide(node: HTMLElement) {
 			detach();
 			delete node.dataset.flowFields;
 		}
+	};
+}
+
+/**
+ * Cojeev's presence lane for a bits-ui part: enter on mount, then follow its
+ * `data-state` so the same lane plays the exit while bits-ui holds the node.
+ */
+export function followPresence(el: HTMLElement, mode: Parameters<typeof createFlowPresence>[1]) {
+	const presence = createFlowPresence(el, mode);
+	if (!isFlowQuiet(el)) presence.enter();
+	const state = new MutationObserver(() =>
+		presence.set(el.getAttribute('data-state') !== 'closed')
+	);
+	state.observe(el, { attributes: true, attributeFilter: ['data-state'] });
+	return () => {
+		state.disconnect();
+		presence.dispose();
 	};
 }

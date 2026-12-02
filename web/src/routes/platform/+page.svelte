@@ -5,6 +5,7 @@
 	import { CardWatermark } from '$lib/components/ui/card';
 	import { reveal } from '$lib/actions/reveal';
 	import { flowGroup } from '$lib/actions/flow';
+	import * as Accordion from '$lib/components/ui/accordion';
 	import { CtaBand, PageHero, Section, SectionHeading } from '$lib/components/sections';
 
 	// One tab per pillar; `points` are the facts that pillar rests on.
@@ -114,10 +115,14 @@
 <Section class="pt-0 lg:pt-0">
 	<div
 		use:reveal={{ delay: 0, y: 18 }}
-		class="grid gap-10 rounded-4xl border border-dci-teal/15 bg-dci-cream/60 p-6 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12"
+		class="grid gap-10 rounded-4xl bg-dci-teal-deep p-6 text-dci-cream max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:p-8 lg:grid-cols-2 lg:gap-16 lg:p-12"
 	>
 		<div>
-			<SectionHeading eyebrow="How it works" title="From crisis reaction to early detection." />
+			<SectionHeading
+				tone="dark"
+				eyebrow="How it works"
+				title="From crisis reaction to early detection."
+			/>
 			<div
 				role="tablist"
 				aria-orientation="vertical"
@@ -125,7 +130,7 @@
 				tabindex="-1"
 				class="mt-10 grid gap-1.5"
 				use:flowGroup={{ itemSelector: '[role="tab"]' }}
-				style="--glide-r: 1rem; --hov-r: 1rem;"
+				style="--glide-r: 1rem; --hov-r: 1rem; --glide-bg: var(--dci-cream); --glide-fg: var(--foreground); --glide-hover-bg: color-mix(in oklab, var(--dci-cream) 10%, transparent);"
 				onkeydown={onKeydown}
 			>
 				{#each pillars as pillar, index (pillar.id)}
@@ -140,17 +145,17 @@
 						onclick={() => (active = pillar.id)}
 						class="relative z-10 grid grid-cols-[2.5rem_1fr] items-baseline gap-3 rounded-2xl px-4 py-3.5 text-left transition-colors"
 					>
-						<span class={`font-serif text-lg ${selected ? 'text-dci-cream/75' : 'text-dci-teal'}`}>
+						<span class={`font-serif text-lg ${selected ? 'text-dci-teal' : 'text-dci-clay'}`}>
 							0{index + 1}
 						</span>
 						<span>
 							<span
-								class={`block text-base font-semibold ${selected ? 'text-dci-cream' : 'text-foreground'}`}
+								class={`block text-base font-semibold ${selected ? 'text-foreground' : 'text-dci-cream'}`}
 							>
 								{pillar.tab}
 							</span>
 							<span
-								class={`mt-0.5 block text-sm ${selected ? 'text-dci-cream/75' : 'text-muted-foreground'}`}
+								class={`mt-0.5 block text-sm ${selected ? 'text-muted-foreground' : 'text-dci-cream/75'}`}
 							>
 								{pillar.hint}
 							</span>
@@ -164,7 +169,7 @@
 			id="pillar-panel"
 			role="tabpanel"
 			aria-labelledby={`pillar-tab-${current.id}`}
-			class="relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl border border-dci-teal/15 bg-dci-paper"
+			class="relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl bg-dci-paper text-foreground"
 		>
 			<CardWatermark text={`0${currentIndex + 1}`} tone="teal" />
 			{#key current.id}
@@ -193,27 +198,22 @@
 </Section>
 
 <Section>
-	<div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+	<!-- FAQs sit on mist with paper cards (system.md colour rhythm). -->
+	<div
+		class="grid gap-10 rounded-4xl bg-dci-mist px-5 py-10 max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-14"
+	>
 		<SectionHeading eyebrow="Questions" title="Data, privacy, and when it switches on." />
-		<div
-			use:reveal={{ delay: 100, y: 18 }}
-			class="divide-y divide-dci-teal/15 border-y border-dci-teal/15"
-		>
-			{#each faqs as faq (faq.q)}
-				<details class="group py-5">
-					<summary
-						class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-foreground [&::-webkit-details-marker]:hidden"
-					>
-						{faq.q}
-						<span
-							aria-hidden="true"
-							class="grid size-8 shrink-0 place-items-center rounded-full border border-dci-teal/20 text-dci-teal transition-transform group-open:rotate-45"
-							>+</span
-						>
-					</summary>
-					<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">{faq.a}</p>
-				</details>
-			{/each}
+		<div use:reveal={{ delay: 100, y: 18 }}>
+			<Accordion.Root type="multiple">
+				{#each faqs as faq (faq.q)}
+					<Accordion.Item value={faq.q}>
+						<Accordion.Trigger>{faq.q}</Accordion.Trigger>
+						<Accordion.Content>
+							<p class="max-w-2xl text-base leading-relaxed text-muted-foreground">{faq.a}</p>
+						</Accordion.Content>
+					</Accordion.Item>
+				{/each}
+			</Accordion.Root>
 		</div>
 	</div>
 </Section>

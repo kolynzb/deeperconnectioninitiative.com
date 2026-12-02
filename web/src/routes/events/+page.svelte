@@ -77,8 +77,8 @@
 	description="DCI events are built around practical mental wellness: conversation clinics, facilitator orientations, toolkit demos, and partner sessions."
 >
 	{#snippet aside()}
-		<div class="rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 sm:p-8 lg:ml-auto lg:max-w-lg">
-			<p class="type-eyebrow text-dci-teal">Host a DCI session</p>
+		<div class="rounded-2xl bg-dci-blush p-6 sm:p-8 lg:ml-auto lg:max-w-lg">
+			<p class="type-eyebrow text-dci-teal-deep">Host a DCI session</p>
 			<p class="type-subtitle mt-4 text-foreground">
 				Bring a clinic, demo, or champion orientation into your school, venue, clinic, or youth
 				group.
@@ -92,52 +92,67 @@
 </PageHero>
 
 <Section>
-	<SectionHeading title="Upcoming sessions" />
-	{#if upcoming.length > 0}
-		<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each upcoming as event, index}
-				<div use:reveal={{ delay: index * 80, y: 20 }}>
-					<EventsCard {event} />
-				</div>
-			{/each}
-		</div>
-	{:else}
-		<div class="mt-12 rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 text-muted-foreground sm:p-8">
-			<p class="type-subtitle text-foreground">No sessions on the calendar right now.</p>
-			<p class="mt-2 max-w-xl">
-				New clinics and demos are added regularly. Want to host one, or hear when the next is
-				scheduled? <a href="/contact" class="font-semibold text-dci-teal underline underline-offset-4">Get in touch</a>.
-			</p>
-		</div>
-	{/if}
+	<div
+		class="rounded-4xl bg-dci-mist px-5 py-10 max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:p-14"
+	>
+		<SectionHeading title="Upcoming sessions" />
+		{#if upcoming.length > 0}
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{#each upcoming as event, index}
+					<div use:reveal={{ delay: index * 80, y: 20 }}>
+						<EventsCard {event} />
+					</div>
+				{/each}
+			</div>
+		{:else}
+			<div
+				class="mt-12 rounded-2xl border border-dci-teal/12 bg-dci-paper p-6 text-muted-foreground sm:p-8"
+			>
+				<p class="type-subtitle text-foreground">No sessions on the calendar right now.</p>
+				<p class="mt-2 max-w-xl">
+					New clinics and demos are added regularly. Want to host one, or hear when the next is
+					scheduled? <a
+						href="/contact"
+						class="font-semibold text-dci-teal underline underline-offset-4">Get in touch</a
+					>.
+				</p>
+			</div>
+		{/if}
 
-	{#if past.length > 0}
-		<SectionHeading title="Past sessions" class="mt-24" />
-		<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-			{#each past as event, index}
-				<div use:reveal={{ delay: index * 80, y: 20 }} class="opacity-75">
-					<EventsCard {event} />
-				</div>
-			{/each}
-		</div>
-	{/if}
+		{#if past.length > 0}
+			<SectionHeading title="Past sessions" class="mt-24" />
+			<div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{#each past as event, index}
+					<div use:reveal={{ delay: index * 80, y: 20 }}>
+						<EventsCard {event} />
+					</div>
+				{/each}
+			</div>
+		{/if}
+	</div>
 </Section>
 
+<!-- Photos on near-black, like Wispr Flow's dark band: the page's dark region. -->
 <Section>
-	<SectionHeading
-		eyebrow="From the field"
-		title="Moments from recent clinics and gatherings"
-		description="Real sessions, real conversations. This is what connection looks like when a community holds space for itself."
-	/>
+	<div
+		class="rounded-4xl bg-dci-ink px-5 py-10 text-dci-cream max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:p-14"
+	>
+		<SectionHeading
+			tone="dark"
+			eyebrow="From the field"
+			title="Moments from recent clinics and gatherings"
+			description="Real sessions, real conversations. This is what connection looks like when a community holds space for itself."
+		/>
 
-	<div class="mt-12 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
-		{#each gallery as src, index}
-			<img
-				{src}
-				alt={`DCI community moment ${index + 1}`}
-				loading="lazy"
-				class="w-full break-inside-avoid rounded-2xl object-cover"
-			/>
-		{/each}
+		<div class="mt-12 columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+			{#each gallery as src, index}
+				<img
+					{src}
+					alt={`DCI community moment ${index + 1}`}
+					loading="lazy"
+					class="w-full break-inside-avoid rounded-2xl object-cover"
+				/>
+			{/each}
+		</div>
 	</div>
 </Section>

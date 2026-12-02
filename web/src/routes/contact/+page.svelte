@@ -3,6 +3,8 @@
 	import { enhance } from '$app/forms';
 	import { Button } from '@/lib/components/ui/button';
 	import { Field } from '$lib/components/ui/field';
+	import { Select } from '$lib/components/ui/select';
+	import * as Accordion from '$lib/components/ui/accordion';
 	import { PageHero, Section, SectionHeading } from '@/lib/components/sections';
 	import { CLINIC_END, CLINIC_PRICE_UGX, CLINIC_START, CLINIC_VENUE } from '$lib/clinics';
 	import { toolkitProducts } from '$lib/toolkit-products';
@@ -13,26 +15,32 @@
 	let submitting = $state(false);
 	import { page } from '$app/state';
 
-	const supportPaths = [
-		'Toolkit purchase or sponsorship',
-		'Performance Blueprint application',
-		'Community clinic or event',
-		'Community Champion application',
-		'Partner training',
-		'Provider network',
-		'Volunteer inquiry'
-	];
+	// Values are what ?topic= links and the enquiry email use, so keep them stable;
+	// labels can change. Two groups of four keep the list scannable.
+	const topicItems = [
+		{ value: 'Support or referral', group: 'For you or someone close' },
+		{ value: 'Toolkit purchase or sponsorship', group: 'For you or someone close' },
+		{ value: 'Community clinic or event', group: 'For you or someone close' },
+		{
+			value: 'Performance Blueprint application',
+			label: 'Performance Blueprint coaching',
+			group: 'For you or someone close'
+		},
+		{ value: 'Community Champion application', group: 'Join or partner with DCI' },
+		{ value: 'Volunteer inquiry', group: 'Join or partner with DCI' },
+		{ value: 'Partner training', group: 'Join or partner with DCI' },
+		{ value: 'Provider network', group: 'Join or partner with DCI' },
+		{ value: 'Something else' }
+	].map((item) => ({ ...item, label: item.label ?? item.value }));
 
 	// CTAs across the site link here with ?topic= and ?about= so the form
-	// arrives already knowing what the visitor wants.
+	// arrives already knowing what the visitor wants. Without one, nothing is
+	// preselected: the visitor chooses.
 	const topicParam = $derived(page.url.searchParams.get('topic') ?? '');
 	const aboutParam = $derived(page.url.searchParams.get('about') ?? '');
-	const pick = (t: string | null) => (t && supportPaths.includes(t) ? t : supportPaths[0]);
-	let topic = $state(pick(page.url.searchParams.get('topic')));
-	// An effect, not a one-off read, so same-page ?topic= links also switch it.
-	$effect(() => {
-		topic = pick(topicParam);
-	});
+	const pick = (t: string | null) => (topicItems.some((item) => item.value === t) ? t! : '');
+	// Writable derived: the visitor's pick sticks, and a same-page ?topic= link resets it.
+	let topic = $derived(pick(topicParam));
 
 	// Answers only restate what the rest of the site already says (clinics,
 	// toolkit, trainings, platform, partners, terms and privacy pages).
@@ -175,49 +183,57 @@
 />
 
 <Section class="pt-0 lg:pt-0">
-	<div class="grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-start">
-		<aside
-			use:reveal={{ delay: 0, y: 18 }}
-			class="rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 sm:p-8 lg:sticky lg:top-28"
-		>
-			<dl class="divide-y divide-dci-teal/15">
-				<div class="pb-5">
-					<dt class="type-eyebrow text-dci-teal">Email</dt>
+	<!-- The page's colour moment: contact details in cream straight on teal-deep, the form on paper. -->
+	<div
+		class="grid gap-10 rounded-4xl bg-dci-teal-deep px-5 py-8 text-dci-cream max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 sm:py-10 lg:grid-cols-[0.86fr_1.14fr] lg:items-start lg:gap-14 lg:p-14"
+	>
+		<aside use:reveal={{ delay: 0, y: 18 }} class="max-lg:order-last lg:sticky lg:top-28">
+			<img
+				src="/photos/section7-clinics.webp"
+				alt="A Conversation Clinic in session"
+				width="900"
+				height="600"
+				loading="lazy"
+				class="aspect-[3/2] w-full rounded-2xl object-cover"
+			/>
+			<dl class="mt-8 divide-y divide-dci-cream/15 border-t border-dci-cream/15">
+				<div class="py-5">
+					<dt class="type-eyebrow text-dci-cream/75">Email</dt>
 					<dd class="mt-2">
 						<a
 							href={`mailto:${siteConfig.contacts.email}`}
-							class="text-base text-foreground underline-offset-4 hover:underline"
+							class="text-base text-dci-cream underline decoration-dci-cream/35 underline-offset-4 hover:decoration-dci-cream"
 						>
 							{siteConfig.contacts.email}
 						</a>
 					</dd>
 				</div>
 				<div class="py-5">
-					<dt class="type-eyebrow text-dci-teal">Phone</dt>
+					<dt class="type-eyebrow text-dci-cream/75">Phone</dt>
 					<dd class="mt-2">
 						<a
 							href={`tel:${siteConfig.contacts.tele}`}
-							class="text-base text-foreground underline-offset-4 hover:underline"
+							class="text-base text-dci-cream underline decoration-dci-cream/35 underline-offset-4 hover:decoration-dci-cream"
 						>
 							{siteConfig.contacts.tele}
 						</a>
 					</dd>
 				</div>
 				<div class="py-5">
-					<dt class="type-eyebrow text-dci-teal">Office</dt>
-					<dd class="mt-2 text-base text-foreground">{siteConfig.contacts.address}</dd>
+					<dt class="type-eyebrow text-dci-cream/75">Office</dt>
+					<dd class="mt-2 text-base text-dci-cream">{siteConfig.contacts.address}</dd>
 				</div>
 			</dl>
-			<dl class="grid gap-5 border-t border-dci-teal/15 pt-5 sm:grid-cols-2">
+			<dl class="grid gap-5 border-t border-dci-cream/15 pt-5 sm:grid-cols-2">
 				<div>
-					<dt class="type-eyebrow text-dci-teal">Office hours</dt>
-					<dd class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					<dt class="type-eyebrow text-dci-cream/75">Office hours</dt>
+					<dd class="mt-2 text-sm leading-relaxed text-dci-cream/75">
 						Monday-Friday, 9:00 AM-5:00 PM
 					</dd>
 				</div>
 				<div>
-					<dt class="type-eyebrow text-dci-teal">Response window</dt>
-					<dd class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					<dt class="type-eyebrow text-dci-cream/75">Response window</dt>
+					<dd class="mt-2 text-sm leading-relaxed text-dci-cream/75">
 						Usually within 1-2 working days.
 					</dd>
 				</div>
@@ -226,14 +242,14 @@
 
 		<div
 			use:reveal={{ delay: 120, y: 18 }}
-			class="overflow-hidden rounded-2xl border border-dci-teal/15 bg-dci-paper"
+			class="overflow-hidden rounded-2xl bg-dci-paper text-foreground"
 		>
-			<div class="m-2.5 mb-0 rounded-2xl border border-dci-teal/12 bg-dci-cream p-6 sm:p-8">
-				<p class="type-eyebrow text-dci-teal">Send a message</p>
+			<div class="bg-dci-blush p-6 sm:p-8">
+				<p class="type-eyebrow text-dci-teal-deep">Send a message</p>
 				<h2 class="type-title mt-2 text-foreground">
 					Start with the basics. We will follow up with care.
 				</h2>
-				<p class="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">
+				<p class="mt-2 max-w-2xl text-base leading-relaxed text-foreground/80">
 					Use this form for general inquiries. If someone is in immediate danger, contact local
 					emergency services or a trusted crisis support provider.
 				</p>
@@ -327,17 +343,21 @@
 							placeholder="+256..."
 						/>
 
-						<Field appearance="inset" id="topic" label="What is this about?">
-							<select
+						<Field
+							appearance="inset"
+							id="topic"
+							label="What is this about?"
+							error={form?.errors?.topic}
+						>
+							<Select
 								id="topic"
 								name="topic"
 								bind:value={topic}
-								class="mt-1 h-7 w-full bg-transparent text-base text-foreground outline-none"
-							>
-								{#each supportPaths as path}
-									<option>{path}</option>
-								{/each}
-							</select>
+								items={topicItems}
+								placeholder="Choose a topic"
+								required
+								invalid={!!form?.errors?.topic}
+							/>
 						</Field>
 					</div>
 
@@ -372,60 +392,57 @@
 </Section>
 
 <Section id="faq">
-	<SectionHeading
-		eyebrow="Questions"
-		title="Answers before you write."
-		description="What people ask us most about clinics, the toolkit, trainings, the platform, and partnerships."
-	/>
+	<div
+		class="rounded-4xl bg-dci-mist px-5 py-10 max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:p-14"
+	>
+		<SectionHeading
+			eyebrow="Questions"
+			title="Answers before you write."
+			description="What people ask us most about clinics, the toolkit, trainings, the platform, and partnerships."
+		/>
 
-	<div class="mt-12 grid gap-10 lg:grid-cols-4 lg:gap-8">
-		<nav aria-label="Question topics" class="lg:sticky lg:top-28 lg:self-start">
-			<ul
-				use:flowGroup={{ itemSelector: 'a' }}
-				class="flex flex-wrap gap-1.5 lg:grid lg:gap-1"
-				style="--glide-r: 999px; --hov-r: 999px;"
-			>
+		<div class="mt-12 grid gap-10 lg:grid-cols-4 lg:gap-8">
+			<nav aria-label="Question topics" class="lg:sticky lg:top-28 lg:self-start">
+				<ul
+					use:flowGroup={{ itemSelector: 'a' }}
+					class="flex flex-wrap gap-1.5 lg:grid lg:gap-1"
+					style="--glide-r: 999px; --hov-r: 999px;"
+				>
+					{#each faqTopics as t (t.id)}
+						{@const current = activeTopic === t.id}
+						<li>
+							<a
+								href={`#faq-${t.id}`}
+								aria-current={current ? 'true' : undefined}
+								onclick={() => (activeTopic = t.id)}
+								class={`relative z-10 block rounded-full px-4 py-2 text-sm font-semibold transition-colors ${current ? 'text-dci-cream' : 'text-muted-foreground hover:text-foreground'}`}
+							>
+								{t.title}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+
+			<div class="grid gap-16 lg:col-span-3">
 				{#each faqTopics as t (t.id)}
-					{@const current = activeTopic === t.id}
-					<li>
-						<a
-							href={`#faq-${t.id}`}
-							aria-current={current ? 'true' : undefined}
-							onclick={() => (activeTopic = t.id)}
-							class={`relative z-10 block rounded-full px-4 py-2 text-sm font-semibold transition-colors ${current ? 'text-dci-cream' : 'text-muted-foreground hover:text-foreground'}`}
-						>
-							{t.title}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
-
-		<div class="grid gap-16 lg:col-span-3">
-			{#each faqTopics as t (t.id)}
-				<div id={`faq-${t.id}`} class="scroll-mt-28">
-					<h3 class="type-title text-foreground">{t.title}</h3>
-					<div class="mt-6 divide-y divide-dci-teal/15 border-y border-dci-teal/15">
-						{#each t.faqs as faq (faq.q)}
-							<details class="group py-5">
-								<summary
-									class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-foreground [&::-webkit-details-marker]:hidden"
-								>
-									{faq.q}
-									<span
-										aria-hidden="true"
-										class="grid size-8 shrink-0 place-items-center rounded-full border border-dci-teal/20 text-dci-teal transition-transform group-open:rotate-45"
-										>+</span
-									>
-								</summary>
-								<p class="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-									{faq.a}
-								</p>
-							</details>
-						{/each}
+					<div id={`faq-${t.id}`} class="scroll-mt-28">
+						<h3 class="type-title text-foreground">{t.title}</h3>
+						<Accordion.Root type="multiple" class="mt-6">
+							{#each t.faqs as faq (faq.q)}
+								<Accordion.Item value={faq.q}>
+									<Accordion.Trigger level={4}>{faq.q}</Accordion.Trigger>
+									<Accordion.Content>
+										<p class="max-w-2xl text-base leading-relaxed text-muted-foreground">
+											{faq.a}
+										</p>
+									</Accordion.Content>
+								</Accordion.Item>
+							{/each}
+						</Accordion.Root>
 					</div>
-				</div>
-			{/each}
+				{/each}
+			</div>
 		</div>
 	</div>
 </Section>
