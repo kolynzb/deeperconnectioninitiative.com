@@ -95,15 +95,15 @@
 	<!-- Scarlet's tips panel: the heading in a third, the four roles in a 2x2. -->
 	<div
 		use:reveal={{ delay: 0, y: 18 }}
-		class="grid gap-10 rounded-4xl bg-dci-cream p-6 sm:p-10 lg:grid-cols-3 lg:gap-16 lg:p-14"
+		class="grid gap-10 rounded-4xl bg-dci-teal-deep p-6 text-dci-cream max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:p-10 lg:grid-cols-3 lg:gap-16 lg:p-14"
 	>
-		<SectionHeading eyebrow="Roles" title="Four ways to help." />
+		<SectionHeading tone="dark" eyebrow="Roles" title="Four ways to help." />
 		<div class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-2">
 			{#each roles as role, index (role.title)}
-				<div class="border-t border-dci-teal/20 pt-6">
-					<span class="font-serif text-3xl leading-none text-dci-teal/60">0{index + 1}</span>
-					<h3 class="type-subtitle mt-4 text-foreground">{role.title}</h3>
-					<p class="mt-2 text-base leading-relaxed text-muted-foreground">{role.description}</p>
+				<div class="border-t border-dci-cream/15 pt-6">
+					<span class="font-serif text-3xl leading-none text-dci-clay">0{index + 1}</span>
+					<h3 class="type-subtitle mt-4 text-dci-cream">{role.title}</h3>
+					<p class="mt-2 text-base leading-relaxed text-dci-cream/75">{role.description}</p>
 				</div>
 			{/each}
 		</div>
@@ -111,11 +111,11 @@
 
 	<div
 		use:reveal={{ delay: 0, y: 18 }}
-		class="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-dci-teal/15 bg-dci-paper/70 p-6 sm:p-8"
+		class="mt-12 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-dci-blush p-6 sm:p-8"
 	>
 		<div>
 			<h3 class="type-subtitle text-foreground">DCI Angels Shirt</h3>
-			<p class="mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+			<p class="mt-2 max-w-lg text-sm leading-relaxed text-foreground/80">
 				Wear it. You become the signal. Mental health is talked about openly here, and you're the
 				reason someone feels safe enough to start.
 			</p>

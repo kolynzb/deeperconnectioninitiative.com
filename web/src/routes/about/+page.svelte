@@ -186,14 +186,14 @@
 
 		<div
 			use:reveal={{ delay: 120, y: 18 }}
-			class="flex flex-col justify-between gap-14 rounded-4xl bg-dci-cream p-6 sm:p-10 lg:p-12"
+			class="flex flex-col justify-between gap-14 rounded-4xl bg-dci-teal-deep p-6 text-dci-cream sm:p-10 lg:p-12"
 		>
-			<blockquote class="type-headline text-balance text-foreground">
+			<blockquote class="type-headline text-balance text-dci-cream">
 				DCI is to mental health what Airbnb is to hospitality: we don't provide the support
-				directly. We build what community support <em class="text-dci-burgundy">runs on.</em>
+				directly. We build what community support <em class="text-dci-clay">runs on.</em>
 			</blockquote>
 			<div>
-				<div class="space-y-5 text-lg leading-relaxed text-muted-foreground">
+				<div class="space-y-5 text-lg leading-relaxed text-dci-cream/75">
 					<p>
 						DCI is built on four decades of behavioural practice, not an emerging idea. Every
 						toolkit, clinic, and training carries that experience behind it.
@@ -203,11 +203,11 @@
 						Development and behavioural specialist to the work.
 					</p>
 				</div>
-				<p class="type-eyebrow mt-10 text-muted-foreground">Trusted alongside</p>
+				<p class="type-eyebrow mt-10 text-dci-cream/75">Trusted alongside</p>
 				<ul role="list" class="mt-3 grid gap-6 sm:grid-cols-3">
 					{#each affiliations as name (name)}
 						<li
-							class="border-t border-dci-teal/15 pt-4 font-serif text-lg leading-snug text-foreground"
+							class="border-t border-dci-cream/15 pt-4 font-serif text-lg leading-snug text-dci-cream"
 						>
 							{name}
 						</li>

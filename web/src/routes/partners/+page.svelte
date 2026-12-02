@@ -53,29 +53,33 @@
 </PageHero>
 
 <Section>
-	<SectionHeading
-		eyebrow="How it works"
-		title="Connect, equip, understand."
-		description="Three layers that turn scattered goodwill into a system your people can actually feel."
-		split
-	/>
-
-	<!-- Scarlet's divided rows: layer | what it gives | how. -->
-	<ol
-		use:reveal={{ delay: 100, y: 18 }}
-		class="mt-12 divide-y divide-dci-teal/15 border-y border-dci-teal/15"
+	<div
+		class="rounded-4xl bg-dci-mist px-5 py-10 max-sm:-mx-4 max-sm:rounded-none max-sm:px-4 sm:px-8 lg:p-14"
 	>
-		{#each pillars as item, index (item.kicker)}
-			<li class="grid gap-3 py-8 md:grid-cols-[1fr_1.2fr_1.6fr] md:gap-8 lg:py-10">
-				<p class="flex items-baseline gap-4">
-					<span class="font-serif text-3xl leading-none text-dci-teal/60">0{index + 1}</span>
-					<span class="type-title text-foreground">{item.kicker}</span>
-				</p>
-				<h3 class="type-subtitle text-dci-burgundy">{item.title}</h3>
-				<p class="text-base leading-relaxed text-muted-foreground">{item.description}</p>
-			</li>
-		{/each}
-	</ol>
+		<SectionHeading
+			eyebrow="How it works"
+			title="Connect, equip, understand."
+			description="Three layers that turn scattered goodwill into a system your people can actually feel."
+			split
+		/>
+
+		<!-- Scarlet's divided rows: layer | what it gives | how. -->
+		<ol
+			use:reveal={{ delay: 100, y: 18 }}
+			class="mt-12 divide-y divide-dci-teal/20 border-y border-dci-teal/20"
+		>
+			{#each pillars as item, index (item.kicker)}
+				<li class="grid gap-3 py-8 md:grid-cols-[1fr_1.2fr_1.6fr] md:gap-8 lg:py-10">
+					<p class="flex items-baseline gap-4">
+						<span class="font-serif text-3xl leading-none text-dci-teal/60">0{index + 1}</span>
+						<span class="type-title text-foreground">{item.kicker}</span>
+					</p>
+					<h3 class="type-subtitle text-dci-teal-deep">{item.title}</h3>
+					<p class="text-base leading-relaxed text-muted-foreground">{item.description}</p>
+				</li>
+			{/each}
+		</ol>
+	</div>
 </Section>
 
 <!-- Scarlet's care plan: the price and the ask on one side, what gets scoped on the other.

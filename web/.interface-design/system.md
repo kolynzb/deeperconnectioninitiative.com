@@ -43,7 +43,17 @@ cream. Every page needs colour regions of a different *hue*, not just lighter or
 - Grouped content (FAQs, long lists) sits on a `rounded-4xl bg-dci-mist` panel with paper cards.
 - At most one blush surface per section, on the thing that matters most there. Small text on
   blush is ink or teal-deep: teal falls to 4.3:1.
-- Contact (`src/routes/contact/+page.svelte`) is the reference page.
+- On phones, these panels run edge to edge (`max-sm:-mx-4 max-sm:rounded-none max-sm:px-4`).
+- Choose the region from the page's content; don't stamp the same layout everywhere:
+  - Contact: the form section.
+  - Platform: the "How it works" explainer, plus the FAQ on mist.
+  - About: the co-founder story beside the photo.
+  - Volunteering: the roles.
+  - Connection Miles: the closing call to action, plus the rubric on mist.
+  - Events: the photo gallery on `bg-dci-ink`, plus upcoming sessions on mist.
+  - Partners: the three layers on mist, beside its burgundy panel.
+- Ink (`bg-dci-ink`) is the second dark surface. Use it where teal would sit next to teal, or
+  behind photography.
 
 ## Type
 
